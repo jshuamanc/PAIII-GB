@@ -1,0 +1,87 @@
+package pe.unc.sistema.appactividades;
+
+import android.os.Bundle;
+import android.util.Log;
+import android.widget.ArrayAdapter;
+import android.widget.ListView;
+import android.widget.TextView;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+import java.util.ArrayList;
+
+public class MainActivity extends AppCompatActivity {
+    private TextView tvEstado;
+    private ArrayList<String> listaEstados;
+    private ArrayAdapter<String> adaptador;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        WindowCompat.enableEdgeToEdge(getWindow());
+        setContentView(R.layout.activity_main);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
+        tvEstado = findViewById(R.id.tvEstado);
+        tvEstado.setText("1. onCreate(): Actividad Creada");
+
+        ListView lvEstados = findViewById(R.id.lvEstados);
+        listaEstados = new ArrayList<>();
+        adaptador = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1,listaEstados);
+        lvEstados.setAdapter(adaptador);
+
+        registrarEvento("1. onCreate(): Actividad Creada");
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        tvEstado.setText("2. onStart(): Actividad visible");
+        registrarEvento("2. onStart(): Actividad visible");
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        tvEstado.setText("3. onResume(): Actividad en Primer Plano");
+        registrarEvento("3. onResume(): Actividad en Primer Plano");
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        registrarEvento("4. onPause(): Actividad sin el foco");
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        registrarEvento("5. onStop(): Actividad oculta");
+    }
+
+    @Override
+    protected void onRestart() {
+        super.onRestart();
+        registrarEvento("6. onRestart(): Actividad reiniciada");
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        registrarEvento("6. onDestroy(): Actividad eliminada");
+    }
+
+    private void registrarEvento(String evento){
+        listaEstados.add(evento);
+        adaptador.notifyDataSetChanged();
+        Log.d("APP ACTIVIDADES", evento);
+    }
+}
