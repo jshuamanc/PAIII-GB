@@ -1,8 +1,11 @@
 package pe.unc.sistema.appactividades;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
 import android.widget.ArrayAdapter;
+import android.widget.Button;
 import android.widget.ListView;
 import android.widget.TextView;
 
@@ -39,6 +42,14 @@ public class MainActivity extends AppCompatActivity {
         lvEstados.setAdapter(adaptador);
 
         registrarEvento("1. onCreate(): Actividad Creada");
+
+        Button btnIntentExplicito = findViewById(R.id.btnIntentExplicito);
+        btnIntentExplicito.setOnClickListener(v -> {
+            Intent actividad2 = new Intent(this,SegundaActividad.class);
+            actividad2.putExtra("mensaje","Llamada desde el main activity");
+            startActivity(actividad2);
+        });
+
     }
 
     @Override

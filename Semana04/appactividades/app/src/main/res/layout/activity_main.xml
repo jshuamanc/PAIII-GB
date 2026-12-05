@@ -30,6 +30,18 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvEstado" />
+        app:layout_constraintTop_toBottomOf="@+id/btnIntentExplicito" />
+
+    <Button
+        android:id="@+id/btnIntentExplicito"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="23dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="41dp"
+        android:text="Abrir Actividad 2"
+        app:layout_constraintBottom_toTopOf="@+id/lvEstados"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
