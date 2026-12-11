@@ -1,6 +1,9 @@
 package pe.unc.sistema.appactividades;
 
+import android.Manifest;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -8,8 +11,13 @@ import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.ListView;
 import android.widget.TextView;
+import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContract;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
@@ -21,6 +29,14 @@ public class MainActivity extends AppCompatActivity {
     private TextView tvEstado;
     private ArrayList<String> listaEstados;
     private ArrayAdapter<String> adaptador;
+
+    private final ActivityResultLauncher<String> lanzadorPermisoLlamada = registerForActivityResult(new ActivityResultContracts.RequestPermission(), concedido -> {
+        if(concedido){
+            llamarTelefono();
+        }else{
+            Toast.makeText(this,"Permiso Denegado, no esposible ejecutar la llamada", Toast.LENGTH_LONG).show();
+        }
+    });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -50,8 +66,23 @@ public class MainActivity extends AppCompatActivity {
             startActivity(actividad2);
         });
 
+
+        Button btnLlamar = findViewById(R.id.btnLlamar);
+        btnLlamar.setOnClickListener(v->{
+            if(ContextCompat.checkSelfPermission(this, Manifest.permission.CALL_PHONE)==
+                    PackageManager.PERMISSION_GRANTED){
+                llamarTelefono();
+            }else{
+                lanzadorPermisoLlamada.launch(Manifest.permission.CALL_PHONE);
+            }
+        });
+
     }
 
+    private void llamarTelefono(){
+        Intent intentLlamar = new Intent(Intent.ACTION_CALL, Uri.parse("tel:903186907"));
+        startActivity(intentLlamar);
+    }
     @Override
     protected void onStart() {
         super.onStart();
