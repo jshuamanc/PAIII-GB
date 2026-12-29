@@ -3,6 +3,7 @@ package pe.udu.unc.paiii.demowidgets;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.widget.CheckBox;
+import android.widget.RadioButton;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -38,6 +39,19 @@ public class MainActivity extends AppCompatActivity {
         miCheckBox.setOnClickListener(v -> {
             boolean estado = miCheckBox.isChecked();
             Toast.makeText(this, "Estado actual: "+estado, Toast.LENGTH_SHORT).show();
+        });
+
+        RadioButton radioSi = findViewById(R.id.radio_si);
+        RadioButton radioNo = findViewById(R.id.radio_no);
+
+        radioSi.setOnClickListener(v->{
+            radioSi.setTextColor(Color.parseColor("#0000FF"));
+            Toast.makeText(this, "Seleccionado SI",Toast.LENGTH_SHORT).show();
+        });
+
+        radioNo.setOnClickListener(v->{
+            radioNo.setTextColor(Color.MAGENTA);
+            Toast.makeText(this, "Seleccionado NO",Toast.LENGTH_SHORT).show();
         });
     }
 }
