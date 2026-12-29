@@ -2,9 +2,13 @@ package pe.udu.unc.paiii.demowidgets;
 
 import android.graphics.Color;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.CheckBox;
 import android.widget.ImageButton;
 import android.widget.RadioButton;
+import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -59,5 +63,22 @@ public class MainActivity extends AppCompatActivity {
         btnLlamar.setOnClickListener(v->{
             Toast.makeText(this, "Click en el ImageButton", Toast.LENGTH_SHORT).show();
         });
+
+        Spinner spinner = findViewById(R.id.spinner);
+        String[] letra = {"Arial","Calibri","Verdana"};
+        spinner.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, letra));
+
+        spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                Toast.makeText(MainActivity.this, "Seleccionaste: "+letra[position], Toast.LENGTH_SHORT).show();
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+
+            }
+        });
+
     }
 }

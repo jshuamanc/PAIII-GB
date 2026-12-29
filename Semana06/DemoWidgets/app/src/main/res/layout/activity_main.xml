@@ -47,5 +47,10 @@
             android:layout_height="52dp"
             android:contentDescription="Llmar"
             app:srcCompat="@drawable/baseline_call_24" />
+
+        <Spinner
+            android:id="@+id/spinner"
+            android:layout_width="140dp"
+            android:layout_height="25dp" />
     </RadioGroup>
 </LinearLayout>
