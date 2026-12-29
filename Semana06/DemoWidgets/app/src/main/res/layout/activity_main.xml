@@ -40,5 +40,12 @@
             android:maxWidth="25dp"
             android:maxHeight="150dp"
             app:srcCompat="@drawable/logo_unc" />
+
+        <ImageButton
+            android:id="@+id/btnLlamar"
+            android:layout_width="84dp"
+            android:layout_height="52dp"
+            android:contentDescription="Llmar"
+            app:srcCompat="@drawable/baseline_call_24" />
     </RadioGroup>
 </LinearLayout>

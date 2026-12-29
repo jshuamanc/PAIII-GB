@@ -3,6 +3,7 @@ package pe.udu.unc.paiii.demowidgets;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.widget.CheckBox;
+import android.widget.ImageButton;
 import android.widget.RadioButton;
 import android.widget.Toast;
 
@@ -52,6 +53,11 @@ public class MainActivity extends AppCompatActivity {
         radioNo.setOnClickListener(v->{
             radioNo.setTextColor(Color.MAGENTA);
             Toast.makeText(this, "Seleccionado NO",Toast.LENGTH_SHORT).show();
+        });
+
+        ImageButton btnLlamar = findViewById(R.id.btnLlamar);
+        btnLlamar.setOnClickListener(v->{
+            Toast.makeText(this, "Click en el ImageButton", Toast.LENGTH_SHORT).show();
         });
     }
 }
