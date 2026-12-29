@@ -7,6 +7,7 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.CheckBox;
 import android.widget.ImageButton;
+import android.widget.ProgressBar;
 import android.widget.RadioButton;
 import android.widget.Spinner;
 import android.widget.Toast;
@@ -79,6 +80,9 @@ public class MainActivity extends AppCompatActivity {
 
             }
         });
+
+        ProgressBar progressBar2 = findViewById(R.id.progressBar2);
+        progressBar2.setProgress(70);
 
     }
 }
